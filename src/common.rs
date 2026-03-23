@@ -191,24 +191,7 @@ impl WalkOptions {
                 let cross_filesystems = self.cross_filesystems;
                 move |_, _, _, dir_entry_results| {
                     dir_entry_results.iter_mut().for_each(|dir_entry_result| {
-                        if let Ok(dir_entry) = dir_entry_result {
-                            let metadata = dir_entry.metadata();
-
-                            if dir_entry.file_type.is_dir() {
-                                let ok_for_fs = cross_filesystems
-                                    || metadata
-                                        .as_ref()
-                                        .map(|m| crossdev::is_same_device(root_device_id, m))
-                                        .unwrap_or(true);
-                                if !ok_for_fs
-                                    || ignore_directory(&dir_entry.path(), &ignore_dirs, &cwd)
-                                {
-                                    dir_entry.read_children_path = None;
-                                }
-                            }
-
-                            dir_entry.client_state = Some(metadata);
-                        }
+                    
                     })
                 }
             })

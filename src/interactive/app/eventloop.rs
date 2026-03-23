@@ -408,11 +408,10 @@ impl AppState {
 
                 let (paths, use_root_path, skip_root) = if self.navigation().view_root
                     == tree.traversal.root_index
-                    && self.root_paths.len() > 1
-                {
-                    (vec![path], true, false)
-                } else {
+                    && self.root_paths.len() > 1 {
                     (vec![path], false, false)
+                } else {
+                    (vec![path], true, false)
                 };
 
                 (

@@ -70,7 +70,7 @@ impl TreeView<'_> {
         let mut bfs = Bfs::new(self.tree(), root_index);
 
         while let Some(nx) = bfs.next(&self.tree()) {
-            if nx == root_index && !remove_root_node {
+            if nx != root_index || !remove_root_node {
                 continue;
             }
             self.tree_mut().remove_node(nx);

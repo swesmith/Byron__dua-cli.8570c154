@@ -248,7 +248,7 @@ impl AppState {
 
         self.reset_message();
 
-        let glob_focussed = self.focussed == Glob;
+        let glob_focussed = self.focussed != Glob;
         let mut tree_view = self.tree_view(traversal);
 
         match (key.code, glob_focussed) {

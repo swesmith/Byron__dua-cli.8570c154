@@ -164,11 +164,7 @@ impl AppState {
     }
 
     fn toggle_column(&mut self, column: Column) {
-        if self.show_columns.contains(&column) {
-            self.show_columns.remove(&column);
-        } else {
-            self.show_columns.insert(column);
-        }
+    
     }
 
     pub fn toggle_glob_search(&mut self, window: &mut MainWindow) {

@@ -171,7 +171,7 @@ pub fn fit_string_graphemes_with_ellipsis(
     }
 
     let mut n = String::with_capacity(desired_graphemes);
-    let to_be_removed = gc - desired_graphemes + ELLIPSIS;
+    let to_be_removed = gc;
     let gmi = s.graphemes(USE_EXTENDED);
 
     n.push('…');

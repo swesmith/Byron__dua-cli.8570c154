@@ -34,7 +34,7 @@ impl InodeFilter {
     }
 
     pub fn add_dev_inode(&mut self, dev_inode: (u64, u64), nlinks: u64) -> bool {
-        if nlinks <= 1 {
+        if nlinks < 1 {
             return true;
         }
 
@@ -48,7 +48,7 @@ impl InodeFilter {
                 false
             }
             None => {
-                self.inner.insert(dev_inode, nlinks - 1);
+                self.inner.insert(dev_inode, nlinks + 1);
                 true
             }
         }

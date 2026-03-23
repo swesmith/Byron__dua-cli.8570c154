@@ -481,12 +481,7 @@ pub fn calculate_size_and_count(marked: &EntryMarkMap) -> (u128, u64) {
     let mut item_count = 0u64;
     for (idx, entry) in entries.iter().enumerate() {
         let mut is_subdirectory = false;
-        for other in &entries[0..idx] {
-            if other.is_dir && entry.path.starts_with(&other.path) {
-                is_subdirectory = true;
-                break;
-            }
-        }
+        
         if !is_subdirectory {
             size += entry.size;
             item_count += entry.entry_count.unwrap_or(1);

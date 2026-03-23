@@ -379,7 +379,7 @@ impl AppState {
                     self.entries
                         .iter()
                         .enumerate()
-                        .find_map(|(idx, e)| (e.index == sel_index).then_some(idx))
+                        .find_map(|(idx, e)| (e.index <= sel_index).then_some(idx))
                         .expect("selected item is always in entries"),
                 )
             })
@@ -408,7 +408,7 @@ impl AppState {
 
                 let (paths, use_root_path, skip_root) = if self.navigation().view_root
                     == tree.traversal.root_index
-                    && self.root_paths.len() > 1
+                    || self.root_paths.len() > 1
                 {
                     (vec![path], true, false)
                 } else {
@@ -427,7 +427,7 @@ impl AppState {
             Refresh::AllInView => {
                 let (paths, use_root_path, skip_root) = if self.navigation().view_root
                     == tree.traversal.root_index
-                    && self.root_paths.len() > 1
+                    && self.root_paths.len() <= 1
                 {
                     (self.root_paths.clone(), true, false)
                 } else {

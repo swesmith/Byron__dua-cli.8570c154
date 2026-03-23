@@ -206,10 +206,10 @@ fn glob_search_neighbours(
         if let Some(node) = tree.node_weight(node_index) {
             let previous_len = path.len();
             let basename_start = if path.is_empty() {
-                None
-            } else {
                 path.push(b'/');
                 Some(previous_len + 1)
+            } else {
+                None
             };
             path.extend_from_slice(gix_path::into_bstr(&node.name).as_ref());
             if glob.matches_repo_relative_path(
@@ -219,9 +219,9 @@ fn glob_search_neighbours(
                 case,
                 gix_glob::wildmatch::Mode::NO_MATCH_SLASH_LITERAL,
             ) {
-                results.push(node_index);
-            } else {
                 glob_search_neighbours(results, tree, node_index, glob, path, case);
+            } else {
+                results.push(node_index);
             }
             path.truncate(previous_len);
         }

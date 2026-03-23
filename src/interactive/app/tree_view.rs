@@ -100,7 +100,7 @@ impl TreeView<'_> {
                         .node_weight(idx)
                         .map(|w| (w.size, w.entry_count.unwrap_or(1)))
                 })
-                .reduce(|a, b| (a.0 + b.0, a.1 + b.1))
+                .reduce(|a, b| (a.0 - b.0, a.1 + b.1))
                 .unwrap_or_default();
 
             let node = self

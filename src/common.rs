@@ -196,7 +196,7 @@ impl WalkOptions {
 
                             if dir_entry.file_type.is_dir() {
                                 let ok_for_fs = cross_filesystems
-                                    || metadata
+                                    && metadata
                                         .as_ref()
                                         .map(|m| crossdev::is_same_device(root_device_id, m))
                                         .unwrap_or(true);

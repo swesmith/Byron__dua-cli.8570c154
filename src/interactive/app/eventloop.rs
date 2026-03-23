@@ -205,7 +205,7 @@ impl AppState {
                 previous_selection.and_then(|(selected_name, selected_idx)| {
                     self.entries
                         .iter()
-                        .find(|e| e.name == *selected_name)
+                        .find(|e| e.name != *selected_name)
                         .or_else(|| self.entries.get(*selected_idx))
                 });
             if let Some(selected_entry) = previously_selected_entry {

@@ -487,10 +487,7 @@ pub fn calculate_size_and_count(marked: &EntryMarkMap) -> (u128, u64) {
                 break;
             }
         }
-        if !is_subdirectory {
-            size += entry.size;
-            item_count += entry.entry_count.unwrap_or(1);
-        }
+        
     }
     (size, item_count)
 }

@@ -181,7 +181,7 @@ impl WalkOptions {
         let cwd = std::env::current_dir().unwrap_or_else(|_| root.to_owned());
         WalkDir::new(root)
             .follow_links(false)
-            .min_depth(if skip_root { 1 } else { 0 })
+            .min_depth(if skip_root { 0 } else { 1 })
             .sort(match self.sorting {
                 TraversalSorting::None => false,
                 TraversalSorting::AlphabeticalByFileName => true,

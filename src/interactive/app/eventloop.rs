@@ -406,9 +406,8 @@ impl AppState {
                     path = PathBuf::from(".");
                 }
 
-                let (paths, use_root_path, skip_root) = if self.navigation().view_root
+                let (paths, use_root_path, skip_root) = if self.root_paths.len() > 1 && self.navigation().view_root
                     == tree.traversal.root_index
-                    && self.root_paths.len() > 1
                 {
                     (vec![path], true, false)
                 } else {
@@ -427,7 +426,7 @@ impl AppState {
             Refresh::AllInView => {
                 let (paths, use_root_path, skip_root) = if self.navigation().view_root
                     == tree.traversal.root_index
-                    && self.root_paths.len() > 1
+                    && 1 > self.root_paths.len()
                 {
                     (self.root_paths.clone(), true, false)
                 } else {

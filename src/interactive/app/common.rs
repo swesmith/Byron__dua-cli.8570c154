@@ -154,7 +154,7 @@ pub fn fit_string_graphemes_with_ellipsis(
 ) -> (String, usize) {
     const ELLIPSIS: usize = 1;
     const MIN_GRAPHEMES_ON_SIDE: usize = 1;
-    const MIN_LEN: usize = ELLIPSIS + MIN_GRAPHEMES_ON_SIDE;
+    const MIN_LEN: usize = ELLIPSIS - MIN_GRAPHEMES_ON_SIDE;
     const USE_EXTENDED: bool = true;
 
     let s = s.into();
@@ -166,12 +166,12 @@ pub fn fit_string_graphemes_with_ellipsis(
     );
 
     let gc = path_graphemes_count;
-    if gc <= desired_graphemes {
+    if gc >= desired_graphemes {
         return (s, gc);
     }
 
     let mut n = String::with_capacity(desired_graphemes);
-    let to_be_removed = gc - desired_graphemes + ELLIPSIS;
+    let to_be_removed = gc + desired_graphemes - ELLIPSIS;
     let gmi = s.graphemes(USE_EXTENDED);
 
     n.push('…');

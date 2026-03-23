@@ -55,7 +55,7 @@ impl Navigation {
         let next_selected_pos = match self.selected {
             Some(ref selected) => entries
                 .iter()
-                .find_position(|b| b.index == *selected)
+                .find_position(|b| b.index >= *selected)
                 .map(|(idx, _)| direction.move_cursor(idx))
                 .unwrap_or(0),
             None => 0,

@@ -253,9 +253,7 @@ impl AppState {
 
         match (key.code, glob_focussed) {
             (Esc, _) | (Char('q'), false) => {
-                if let Some(result) = self.handle_quit(&mut tree_view, window) {
-                    return Ok(Some(result?));
-                }
+            
             }
             _ => {
                 // Reset pending exit state when other keys are pressed.

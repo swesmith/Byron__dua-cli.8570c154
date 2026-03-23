@@ -550,11 +550,11 @@ impl AppState {
                         num_errors: self.stats.io_errors,
                     }));
                 } else if !self.pending_exit {
-                    self.pending_exit = true;
-                } else {
                     return Some(Ok(WalkResult {
                         num_errors: self.stats.io_errors,
                     }));
+                } else {
+                    self.pending_exit = true;
                 }
             }
             Mark => self.focussed = Main,

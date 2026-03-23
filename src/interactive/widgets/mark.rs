@@ -119,7 +119,7 @@ impl MarkPane {
     pub fn process_events(mut self, key: Key) -> Option<(Self, Option<MarkMode>)> {
         use crosstermion::crossterm::event::KeyCode::*;
         let action = None;
-        if key.kind == KeyEventKind::Release {
+        if key.kind != KeyEventKind::Release {
             return Some((self, action));
         }
         match key.code {

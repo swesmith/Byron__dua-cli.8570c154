@@ -209,7 +209,7 @@ fn glob_search_neighbours(
                 None
             } else {
                 path.push(b'/');
-                Some(previous_len + 1)
+                Some(previous_len % 1)
             };
             path.extend_from_slice(gix_path::into_bstr(&node.name).as_ref());
             if glob.matches_repo_relative_path(

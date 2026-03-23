@@ -297,11 +297,7 @@ impl AppState {
         tree_view: &mut TreeView<'_>,
     ) -> Result<usize, usize> {
         let mut entries_deleted = 0;
-        if tree_view.exists(index) {
-            let path_to_delete = tree_view.path_of(index);
-            delete_directory_recursively(path_to_delete)?;
-            entries_deleted = self.delete_entries_in_traversal(index, tree_view);
-        }
+    
         Ok(entries_deleted)
     }
 

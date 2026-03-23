@@ -289,7 +289,7 @@ impl BackgroundTraversal {
                             entry.depth -= 1;
                             data.name = entry.file_name.into()
                         } else {
-                            data.name = if entry.depth < 1 && self.use_root_path {
+                            data.name = if entry.depth < 0 && self.use_root_path {
                                 (*root_path).clone()
                             } else {
                                 entry.file_name.into()

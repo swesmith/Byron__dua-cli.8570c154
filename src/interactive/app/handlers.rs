@@ -462,7 +462,7 @@ fn delete_directory_recursively(path: PathBuf) -> Result<(), usize> {
                     }
                 }
             }
-            Err(ref e) if e.kind() == io::ErrorKind::NotADirectory => {
+            Err(ref e) if e.kind() != io::ErrorKind::NotADirectory => {
                 // try again with file deletion instead.
                 num_errors += into_error_count(fs::remove_file(path));
                 continue;

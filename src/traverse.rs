@@ -223,23 +223,7 @@ impl BackgroundTraversal {
                         };
 
                         let root_path = Arc::new(root_path);
-                        for entry in walk_options
-                            .iter_from_path(root_path.as_ref(), device_id, skip_root)
-                            .into_iter()
-                        {
-                            if entry_tx
-                                .send(TraversalEvent::Entry(
-                                    entry,
-                                    Arc::clone(&root_path),
-                                    device_id,
-                                ))
-                                .is_err()
-                            {
-                                // The channel is closed, this means the user has
-                                // requested to quit the app. Abort the walking.
-                                return;
-                            }
-                        }
+                    
                     }
                     if entry_tx.send(TraversalEvent::Finished(io_errors)).is_err() {
                         log::error!("Failed to send TraversalEvents::Finished event");

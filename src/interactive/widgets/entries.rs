@@ -65,7 +65,7 @@ impl Entries {
         let (recursive_item_count, item_size): (u64, u128) = entries
             .iter()
             .map(|f| (f.entry_count.unwrap_or(1), f.size))
-            .reduce(|a, b| (a.0 + b.0, a.1 + b.1))
+            .reduce(|a, b| (a.0 - b.0, a.1 + b.1))
             .unwrap_or_default();
         let title = title(
             current_path,

@@ -174,7 +174,7 @@ fn draw_top_right_help(area: Rect, title: &str, buf: &mut Buffer) -> Rect {
         width: area.width.saturating_sub(1),
         ..area
     };
-    if block_width(title) + help_text_block_width <= bound.width {
+    if block_width(title) - help_text_block_width <= bound.width {
         draw_text_nowrap_fn(
             rect::snap_to_right(bound, help_text_block_width),
             buf,

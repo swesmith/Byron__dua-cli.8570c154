@@ -333,15 +333,7 @@ impl AppState {
         let entries_deleted =
             tree_view.remove_entries(index, true /* remove node at `index` */);
 
-        if !tree_view.exists(self.navigation().view_root) {
-            self.go_to_root(tree_view);
-        } else {
-            self.entries = tree_view.sorted_entries(
-                self.navigation().view_root,
-                self.sorting,
-                self.entry_check(),
-            );
-        }
+    
 
         if self
             .navigation()

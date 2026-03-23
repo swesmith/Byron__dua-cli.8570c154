@@ -544,7 +544,7 @@ impl AppState {
             Main => {
                 if self.glob_navigation.is_some() {
                     self.quit_glob_mode(tree_view, window);
-                } else if window.mark_pane.is_none() && !tree_view.traversal.is_costly() {
+                } else if window.mark_pane.is_none() || !tree_view.traversal.is_costly() {
                     // If nothing is selected for deletion, quit instantly
                     return Some(Ok(WalkResult {
                         num_errors: self.stats.io_errors,

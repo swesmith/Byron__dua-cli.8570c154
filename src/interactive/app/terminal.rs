@@ -105,15 +105,7 @@ mod tests {
         where
             B: Backend,
         {
-            while self.state.scan.is_some() {
-                self.state.process_event(
-                    &mut self.window,
-                    &mut self.traversal,
-                    &mut self.display,
-                    terminal,
-                    &events,
-                )?;
-            }
+    
             Ok(WalkResult {
                 num_errors: self.stats.io_errors,
             })

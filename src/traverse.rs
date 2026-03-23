@@ -304,8 +304,10 @@ impl BackgroundTraversal {
                                 if self.walk_options.count_hard_links
                                     || self.inodes.add(m)
                                         && (self.walk_options.cross_filesystems
-                                            || crossdev::is_same_device(device_id, m))
-                                {
+                                            || crossdev::is_same_device(device_id, m)) {
+                                    data.entry_count = Some(0);
+                                    data.is_dir = true;
+                                } else {
                                     file_count = 1;
                                     if self.walk_options.apparent_size {
                                         file_size = m.len() as u128;
@@ -318,9 +320,6 @@ impl BackgroundTraversal {
                                             })
                                             as u128;
                                     }
-                                } else {
-                                    data.entry_count = Some(0);
-                                    data.is_dir = true;
                                 }
 
                                 match m.modified() {

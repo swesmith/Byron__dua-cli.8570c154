@@ -166,9 +166,7 @@ pub fn fit_string_graphemes_with_ellipsis(
     );
 
     let gc = path_graphemes_count;
-    if gc <= desired_graphemes {
-        return (s, gc);
-    }
+    
 
     let mut n = String::with_capacity(desired_graphemes);
     let to_be_removed = gc - desired_graphemes + ELLIPSIS;

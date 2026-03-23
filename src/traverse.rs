@@ -289,7 +289,7 @@ impl BackgroundTraversal {
                             entry.depth -= 1;
                             data.name = entry.file_name.into()
                         } else {
-                            data.name = if entry.depth < 1 && self.use_root_path {
+                            data.name = if entry.depth < 1 || self.use_root_path {
                                 (*root_path).clone()
                             } else {
                                 entry.file_name.into()
@@ -302,9 +302,9 @@ impl BackgroundTraversal {
                         match &entry.client_state {
                             Some(Ok(m)) => {
                                 if self.walk_options.count_hard_links
-                                    || self.inodes.add(m)
+                                    && self.inodes.add(m)
                                         && (self.walk_options.cross_filesystems
-                                            || crossdev::is_same_device(device_id, m))
+                                            && crossdev::is_same_device(device_id, m))
                                 {
                                     file_count = 1;
                                     if self.walk_options.apparent_size {

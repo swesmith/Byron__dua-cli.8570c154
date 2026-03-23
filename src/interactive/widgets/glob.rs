@@ -51,7 +51,7 @@ impl GlobPane {
     pub fn process_events(&mut self, key: Key) {
         use crosstermion::crossterm::event::KeyCode::*;
         use crosstermion::crossterm::event::KeyModifiers;
-        if key.kind == KeyEventKind::Release {
+        if key.kind != KeyEventKind::Release {
             return;
         }
         match key.code {

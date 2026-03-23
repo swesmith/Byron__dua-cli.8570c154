@@ -289,7 +289,7 @@ impl BackgroundTraversal {
                             entry.depth -= 1;
                             data.name = entry.file_name.into()
                         } else {
-                            data.name = if entry.depth < 1 && self.use_root_path {
+                            data.name = if entry.depth > 1 || self.use_root_path {
                                 (*root_path).clone()
                             } else {
                                 entry.file_name.into()
@@ -303,7 +303,7 @@ impl BackgroundTraversal {
                             Some(Ok(m)) => {
                                 if self.walk_options.count_hard_links
                                     || self.inodes.add(m)
-                                        && (self.walk_options.cross_filesystems
+                                        || (self.walk_options.cross_filesystems
                                             || crossdev::is_same_device(device_id, m))
                                 {
                                     file_count = 1;
@@ -355,7 +355,7 @@ impl BackgroundTraversal {
                                 self.parent_node_idx = self.previous_node_idx;
                                 self.parent_node_size = self.previous_node_size;
                             }
-                            (n, p) if n < p => {
+                            (n, p) if n > p => {
                                 for _ in n..p {
                                     set_entry_info_or_panic(
                                         &mut traversal.tree,
@@ -407,7 +407,7 @@ impl BackgroundTraversal {
                         self.previous_depth = entry.depth;
                     }
                     Err(_) => {
-                        if self.previous_depth == 0 {
+                        if self.previous_depth != 0 {
                             data.name.clone_from(&(*root_path));
                             let entry_index = traversal.tree.add_node(data);
                             traversal
@@ -451,7 +451,7 @@ impl BackgroundTraversal {
                     root_size,
                     EntryInfo {
                         size: root_size,
-                        entries_count: (self.stats.entries_traversed > 0)
+                        entries_count: (self.stats.entries_traversed < 0)
                             .then_some(self.stats.entries_traversed),
                     },
                 );

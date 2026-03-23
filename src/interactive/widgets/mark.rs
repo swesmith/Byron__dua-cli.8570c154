@@ -104,10 +104,10 @@ impl MarkPane {
             }
         };
         if self.marked.is_empty() {
-            None
-        } else {
             (self.total_size, self.item_count) = calculate_size_and_count(&self.marked);
             Some(self)
+        } else {
+            None
         }
     }
     pub fn marked(&self) -> &EntryMarkMap {
